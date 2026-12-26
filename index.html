@@ -3,56 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我在看着你</title>
+    <title>冯思琪</title>
     <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            margin: 0;
             height: 100vh;
+            background: #000;
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #000;
             overflow: hidden;
+            font-family: "SimSun", "宋体", serif;
+            cursor: none;
         }
-        h1 {
-            color: red;
-            font-size: 80px;
-            font-family: system-ui, sans-serif;
-            text-shadow: 0 0 20px red;
+        #text {
+            color: #ff0000;
+            font-size: 90px;
+            font-weight: bold;
+            text-shadow: 0 0 10px #ff0000, 0 0 40px #ff0000, 0 0 80px #8b0000;
             opacity: 0;
-            animation: appear 3s forwards, flicker 0.15s infinite, shake 0.4s infinite;
+            animation: appear 2s forwards, flicker 0.12s infinite, shake 0.35s infinite;
+            letter-spacing: 10px;
+            user-select: none;
         }
         @keyframes appear {
-            0% { opacity: 0; }
-            100% { opacity: 1; }
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
         }
         @keyframes flicker {
             0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
+            45% { opacity: 0.25; }
+            55% { opacity: 0.1; }
         }
         @keyframes shake {
-            0% { transform: translate(0, 0); }
-            25% { transform: translate(3px, -3px); }
-            50% { transform: translate(-3px, 3px); }
-            75% { transform: translate(3px, 3px); }
-            100% { transform: translate(0, 0); }
+            0% { transform: translate(0, 0) rotate(0deg); }
+            20% { transform: translate(-4px, 4px) rotate(-1deg); }
+            40% { transform: translate(4px, -4px) rotate(1deg); }
+            60% { transform: translate(-3px, -3px) rotate(-0.5deg); }
+            80% { transform: translate(3px, 3px) rotate(0.5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
         }
     </style>
 </head>
 <body>
-    <h1 id="text">我在看着你</h1>
-    <script>
-        // 6 秒后文字突变
-        setTimeout(() => {
-            document.getElementById('text').textContent = '别回头';
-        }, 6000);
+    <div id="text">我在看着你</div>
 
-        // 页面标题闪烁
+    <script>
+        const el = document.getElementById('text');
+
+        // 4 秒后变成“冯思琪”
+        setTimeout(() => {
+            el.textContent = '冯思琪';
+            el.style.fontSize = '120px';
+        }, 4000);
+
+        // 8 秒后变成“别回头”
+        setTimeout(() => {
+            el.textContent = '别回头';
+            el.style.fontSize = '100px';
+        }, 8000);
+
+        // 12 秒后全屏血红闪烁
+        setTimeout(() => {
+            document.body.style.background = '#300';
+            let flash = setInterval(() => {
+                document.body.style.background = document.body.style.background === 'rgb(48, 0, 0)' ? '#000' : '#300';
+            }, 100);
+            setTimeout(() => {
+                clearInterval(flash);
+                document.body.style.background = '#000';
+            }, 2000);
+        }, 12000);
+
+        // 标题疯狂闪烁
         let flag = false;
         setInterval(() => {
-            document.title = flag ? '我在看着你' : '　';
+            document.title = flag ? '冯思琪' : '　';
             flag = !flag;
-        }, 800);
+        }, 500);
+
+        // 点击后触发诡异音效（浏览器限制自动播放）
+        document.addEventListener('click', () => {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.value = 80;
+            gain.gain.value = 0.15;
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.frequency.exponentialRampToValueAtTime(30, ctx.currentTime + 2);
+            osc.stop(ctx.currentTime + 2);
+        });
     </script>
 </body>
 </html>
