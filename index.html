@@ -12,20 +12,47 @@
             justify-content: center;
             align-items: center;
             background: #000;
+            overflow: hidden;
         }
         h1 {
             color: red;
             font-size: 80px;
             font-family: system-ui, sans-serif;
+            text-shadow: 0 0 20px red;
+            opacity: 0;
+            animation: appear 3s forwards, flicker 0.15s infinite, shake 0.4s infinite;
+        }
+        @keyframes appear {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        @keyframes shake {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(3px, -3px); }
+            50% { transform: translate(-3px, 3px); }
+            75% { transform: translate(3px, 3px); }
+            100% { transform: translate(0, 0); }
         }
     </style>
 </head>
 <body>
-    <h1>我在看着你，冯思琪</h1>
+    <h1 id="text">我在看着你</h1>
+    <script>
+        // 6 秒后文字突变
+        setTimeout(() => {
+            document.getElementById('text').textContent = '别回头';
+        }, 6000);
+
+        // 页面标题闪烁
+        let flag = false;
+        setInterval(() => {
+            document.title = flag ? '我在看着你' : '　';
+            flag = !flag;
+        }, 800);
+    </script>
 </body>
 </html>
-<script>
-    setTimeout(() => {
-        document.querySelector('h1').textContent = '别回头';
-    }, 5000);
-</script>
